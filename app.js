@@ -6,7 +6,9 @@ const formatRupiah = (angka) => {
   }).format(angka);
 };
 
-document.getElementById('date').valueAsDate = new Date();
+const today = new Date();
+document.getElementById('date').valueAsDate = today;
+document.getElementById('report-month').value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
 
 async function loadData() {
   const [summaryRes, txRes, studentsRes] = await Promise.all([
@@ -116,6 +118,15 @@ document.getElementById('student-form').addEventListener('submit', async (e) => 
     const err = await res.json();
     alert(err.error);
   }
+});
+
+document.getElementById('download-pdf-btn').addEventListener('click', () => {
+  const month = document.getElementById('report-month').value;
+  if (!month) {
+    alert('Silakan pilih bulan terlebih dahulu.');
+    return;
+  }
+  window.location.href = `/api/reports/monthly/pdf?month=${encodeURIComponent(month)}`;
 });
 
 async function deleteTransaction(id) {

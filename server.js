@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('path');
 const db = require('./db');
+const { generateMonthlyReportPDF } = require('./pdfReport');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -89,6 +90,34 @@ app.post('/api/students', (req, res) => {
   } catch (err) {
     res.status(400).json({ error: 'NIS sudah terdaftar' });
   }
+});
+
+app.get('/api/reports/monthly/pdf', (req, res) => {
+  const now = new Date();
+  const defaultMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+  const month = req.query.month || defaultMonth;
+
+  if (!/^\d{4}-\d{2}$/.test(month)) {
+    return res.status(400).json({ error: 'Format bulan harus YYYY-MM' });
+  }
+
+  const summary = db.prepare(`
+    SELECT
+      COALESCE(SUM(CASE WHEN type = 'income' THEN amount ELSE 0 END), 0) AS total_income,
+      COALESCE(SUM(CASE WHEN type = 'expense' THEN amount ELSE 0 END), 0) AS total_expense
+    FROM transactions
+    WHERE strftime('%Y-%m', date) = ?
+  `).get(month);
+
+  const transactions = db.prepare(`
+    SELECT t.*, s.name AS student_name
+    FROM transactions t
+    LEFT JOIN students s ON t.student_id = s.id
+    WHERE strftime('%Y-%m', t.date) = ?
+    ORDER BY t.date ASC, t.id ASC
+  `).all(month);
+
+  generateMonthlyReportPDF(res, { month, summary, transactions });
 });
 
 app.listen(PORT, () => {

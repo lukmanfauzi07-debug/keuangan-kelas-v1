@@ -58,6 +58,33 @@ header p {
   font-weight: 700;
 }
 
+.report-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.report-bar h2 {
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.report-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.report-controls input[type="month"] {
+  width: auto;
+}
+
 .main-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -124,6 +151,8 @@ button {
   color: #fff;
   white-space: nowrap;
 }
+
+.btn-secondary:hover { background: #1e293b; }
 
 .btn-delete {
   background: #fee2e2;
