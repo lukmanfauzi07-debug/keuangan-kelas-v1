@@ -29,13 +29,18 @@ async function loadData() {
   const students = await studentsRes.json();
   const weeklyData = await weeklyRes.json();
 
+  if (!summaryRes.ok) {
+    alert(summary.error || 'Gagal memuat data dari database');
+    return;
+  }
+
   document.getElementById('total-balance').textContent = formatRupiah(summary.balance);
   document.getElementById('total-income').textContent = formatRupiah(summary.total_income);
   document.getElementById('total-expense').textContent = formatRupiah(summary.total_expense);
 
   weeklyKasCache = weeklyData.students || [];
-  renderStudents(students);
-  renderTransactions(transactions);
+  renderStudents(Array.isArray(students) ? students : []);
+  renderTransactions(Array.isArray(transactions) ? transactions : []);
   renderWeeklyKas();
 }
 
