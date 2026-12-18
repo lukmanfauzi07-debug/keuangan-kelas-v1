@@ -14,34 +14,50 @@ document.getElementById('kas-month').value = currentMonth;
 
 let weeklyKasCache = [];
 
+function showError(message) {
+  const banner = document.getElementById('error-banner');
+  if (!message) {
+    banner.style.display = 'none';
+    banner.textContent = '';
+    return;
+  }
+  banner.textContent = message;
+  banner.style.display = 'block';
+}
+
 async function loadData() {
   const kasMonth = document.getElementById('kas-month').value || currentMonth;
 
-  const [summaryRes, txRes, studentsRes, weeklyRes] = await Promise.all([
-    fetch('/api/summary'),
-    fetch('/api/transactions'),
-    fetch('/api/students'),
-    fetch(`/api/weekly-kas?month=${encodeURIComponent(kasMonth)}`)
-  ]);
+  try {
+    const [summaryRes, txRes, studentsRes, weeklyRes] = await Promise.all([
+      fetch('/api/summary'),
+      fetch('/api/transactions'),
+      fetch('/api/students'),
+      fetch(`/api/weekly-kas?month=${encodeURIComponent(kasMonth)}`)
+    ]);
 
-  const summary = await summaryRes.json();
-  const transactions = await txRes.json();
-  const students = await studentsRes.json();
-  const weeklyData = await weeklyRes.json();
+    const summary = await summaryRes.json();
+    const transactions = await txRes.json();
+    const students = await studentsRes.json();
+    const weeklyData = await weeklyRes.json();
 
-  if (!summaryRes.ok) {
-    alert(summary.error || 'Gagal memuat data dari database');
-    return;
+    if (!summaryRes.ok) {
+      showError(summary.error || 'Gagal memuat data dari database.');
+      return;
+    }
+
+    showError('');
+    document.getElementById('total-balance').textContent = formatRupiah(summary.balance);
+    document.getElementById('total-income').textContent = formatRupiah(summary.total_income);
+    document.getElementById('total-expense').textContent = formatRupiah(summary.total_expense);
+
+    weeklyKasCache = weeklyData.students || [];
+    renderStudents(Array.isArray(students) ? students : []);
+    renderTransactions(Array.isArray(transactions) ? transactions : []);
+    renderWeeklyKas();
+  } catch (err) {
+    showError('Tidak dapat terhubung ke server API: ' + err.message);
   }
-
-  document.getElementById('total-balance').textContent = formatRupiah(summary.balance);
-  document.getElementById('total-income').textContent = formatRupiah(summary.total_income);
-  document.getElementById('total-expense').textContent = formatRupiah(summary.total_expense);
-
-  weeklyKasCache = weeklyData.students || [];
-  renderStudents(Array.isArray(students) ? students : []);
-  renderTransactions(Array.isArray(transactions) ? transactions : []);
-  renderWeeklyKas();
 }
 
 function renderWeeklyKas() {
