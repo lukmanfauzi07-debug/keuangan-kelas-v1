@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keuangan Kelas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Sistem Keuangan Kelas</h1>
+      <p>Pencatatan Kas, Pemasukan, dan Pengeluaran</p>
+    </header>
+
+    <section class="summary-cards">
+      <div class="card balance">
+        <h3>Saldo Kas</h3>
+        <p id="total-balance">Rp 0</p>
+      </div>
+      <div class="card income">
+        <h3>Total Pemasukan</h3>
+        <p id="total-income">Rp 0</p>
+      </div>
+      <div class="card expense">
+        <h3>Total Pengeluaran</h3>
+        <p id="total-expense">Rp 0</p>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <section class="panel">
+        <h2>Catat Transaksi</h2>
+        <form id="transaction-form">
+          <div class="form-group">
+            <label for="type">Jenis</label>
+            <select id="type" required>
+              <option value="income">Pemasukan</option>
+              <option value="expense">Pengeluaran</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="category">Kategori</label>
+            <input type="text" id="category" placeholder="Contoh: Kas Mingguan, Fotokopi" required>
+          </div>
+          <div class="form-group" id="student-select-group">
+            <label for="student_id">Siswa (Opsional)</label>
+            <select id="student_id">
+              <option value="">-- Umum / Bukan Siswa --</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="amount">Nominal (Rp)</label>
+            <input type="number" id="amount" min="1" required>
+          </div>
+          <div class="form-group">
+            <label for="date">Tanggal</label>
+            <input type="date" id="date" required>
+          </div>
+          <div class="form-group">
+            <label for="description">Keterangan</label>
+            <input type="text" id="description" placeholder="Catatan tambahan">
+          </div>
+          <button type="submit" class="btn-primary">Simpan Transaksi</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Tambah Siswa</h2>
+        <form id="student-form" class="inline-form">
+          <input type="text" id="student-name" placeholder="Nama Lengkap" required>
+          <input type="text" id="student-nis" placeholder="NIS" required>
+          <button type="submit" class="btn-secondary">Tambah</button>
+        </form>
+
+        <h2>Rekap Pembayaran Siswa</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>NIS</th>
+                <th>Nama</th>
+                <th>Total Setor</th>
+              </tr>
+            </thead>
+            <tbody id="student-list"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>Riwayat Transaksi</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Jenis</th>
+              <th>Kategori</th>
+              <th>Siswa</th>
+              <th>Keterangan</th>
+              <th>Nominal</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="transaction-list"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
