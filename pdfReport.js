@@ -60,7 +60,7 @@ function generateMonthlyReportPDF(res, { month, summary, transactions }) {
       const detailText = [tx.student_name, tx.description].filter(Boolean).join(' - ') || '-';
       doc.font('Helvetica').fontSize(9);
 
-      // Hitung tinggi baris dinamis agar teks panjang tidak menumpuk baris berikutnya
+      // Hitung tinggi baris dinamis agar teks panjang tidak bertumpuk
       const detailHeight = doc.heightOfString(detailText, { width: colW.detail });
       const categoryHeight = doc.heightOfString(tx.category, { width: colW.category });
       const rowHeight = Math.max(detailHeight, categoryHeight, 14) + 8;

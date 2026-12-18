@@ -3,168 +3,362 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Keuangan Kelas</title>
+  <title>KasKelas — Sistem Keuangan Kelas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Sistem Keuangan Kelas</h1>
-      <p>Pencatatan Kas, Pemasukan, dan Pengeluaran</p>
-    </header>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+            <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1>KasKelas</h1>
+          <p>Sistem Pencatatan Kas & Keuangan</p>
+        </div>
+      </div>
 
+      <div class="topbar-actions">
+        <button type="button" id="theme-toggle" class="btn-icon" title="Ganti Tema Terang/Gelap" aria-label="Ganti Tema">
+          <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+        </button>
+        <button type="button" id="open-tx-modal-btn" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14"/><path d="M5 12h14"/>
+          </svg>
+          <span>Catat Transaksi</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
     <div id="error-banner" class="error-banner" style="display: none;"></div>
 
-    <section class="summary-cards">
-      <div class="card balance">
-        <h3>Saldo Kas</h3>
-        <p id="total-balance">Rp 0</p>
-      </div>
-      <div class="card income">
-        <h3>Total Pemasukan</h3>
-        <p id="total-income">Rp 0</p>
-      </div>
-      <div class="card expense">
-        <h3>Total Pengeluaran</h3>
-        <p id="total-expense">Rp 0</p>
-      </div>
-    </section>
+    <nav class="tabs" role="tablist" aria-label="Menu Navigasi">
+      <button type="button" class="tab-btn active" data-tab="dashboard">Dashboard</button>
+      <button type="button" class="tab-btn" data-tab="kas">Kas Mingguan</button>
+      <button type="button" class="tab-btn" data-tab="transactions">Riwayat Transaksi</button>
+      <button type="button" class="tab-btn" data-tab="students">Data Siswa</button>
+    </nav>
 
-    <section class="panel report-bar">
-      <div>
-        <h2>Laporan Keuangan Bulanan (PDF)</h2>
-        <p class="subtitle">Pilih bulan dan unduh rekap transaksi dalam format PDF.</p>
-      </div>
-      <div class="report-controls">
-        <input type="month" id="report-month" required>
-        <button type="button" id="download-pdf-btn" class="btn-secondary">Download PDF</button>
-      </div>
-    </section>
+    <!-- TAB 1: DASHBOARD -->
+    <section id="tab-dashboard" class="tab-content active">
+      <div class="summary-cards">
+        <div class="card card-balance">
+          <div class="card-top">
+            <span class="card-label">Saldo Kas Saat Ini</span>
+            <span class="card-icon blue">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+            </span>
+          </div>
+          <p id="total-balance" class="card-value">Rp 0</p>
+          <span class="card-meta">Akumulasi bersih kas kelas</span>
+        </div>
 
-    <section class="panel">
-      <div class="kas-header">
+        <div class="card card-income">
+          <div class="card-top">
+            <span class="card-label">Total Pemasukan</span>
+            <span class="card-icon green">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            </span>
+          </div>
+          <p id="total-income" class="card-value">Rp 0</p>
+          <span class="card-meta">Iuran kas & pemasukan lainnya</span>
+        </div>
+
+        <div class="card card-expense">
+          <div class="card-top">
+            <span class="card-label">Total Pengeluaran</span>
+            <span class="card-icon red">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>
+            </span>
+          </div>
+          <p id="total-expense" class="card-value">Rp 0</p>
+          <span class="card-meta">Belanja keperluan & acara kelas</span>
+        </div>
+      </div>
+
+      <div class="panel report-bar">
         <div>
-          <h2>Status Pembayaran Kas Siswa (4 Minggu)</h2>
-          <p class="subtitle">Klik status minggu untuk menandai sudah atau belum membayar kas.</p>
+          <h2>Laporan Keuangan Bulanan (PDF)</h2>
+          <p class="subtitle">Pilih periode bulan untuk mengunduh rekap transaksi resmi dalam format PDF.</p>
         </div>
-        <div class="kas-controls">
-          <div class="control-item">
-            <label for="kas-month">Bulan</label>
-            <input type="month" id="kas-month">
+        <div class="report-controls">
+          <input type="month" id="report-month" required>
+          <button type="button" id="download-pdf-btn" class="btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <span>Download PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Arus Kas Bulanan</h2>
+              <p class="subtitle">Perbandingan pemasukan dan pengeluaran tiap bulan.</p>
+            </div>
           </div>
-          <div class="control-item">
-            <label for="kas-nominal">Kas/Minggu (Rp)</label>
-            <input type="number" id="kas-nominal" value="5000" min="500" step="500">
+          <div class="chart-box">
+            <canvas id="cashflow-chart"></canvas>
           </div>
-          <div class="control-item">
-            <label for="kas-filter">Filter</label>
-            <select id="kas-filter">
-              <option value="all">Semua Siswa</option>
-              <option value="paid">Sudah Lunas (4/4)</option>
-              <option value="unpaid">Belum Lunas (&lt;4/4)</option>
-            </select>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Kelunasan Kas Bulan Ini</h2>
+              <p class="subtitle" id="kas-chart-subtitle">Persentase siswa lunas 4 minggu.</p>
+            </div>
+          </div>
+          <div class="chart-box chart-box-doughnut">
+            <canvas id="kas-chart"></canvas>
           </div>
         </div>
       </div>
-      <div class="table-wrapper">
-        <table>
-          <thead>
-            <tr>
-              <th>NIS</th>
-              <th>Nama Siswa</th>
-              <th class="text-center">Minggu 1</th>
-              <th class="text-center">Minggu 2</th>
-              <th class="text-center">Minggu 3</th>
-              <th class="text-center">Minggu 4</th>
-              <th class="text-center">Status 4 Minggu</th>
-            </tr>
-          </thead>
-          <tbody id="weekly-kas-list"></tbody>
-        </table>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>5 Transaksi Terakhir</h2>
+            <p class="subtitle">Aktivitas keuangan terbaru yang tercatat.</p>
+          </div>
+          <button type="button" class="btn-ghost" data-go-tab="transactions">Lihat Semua →</button>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Jenis</th>
+                <th>Kategori</th>
+                <th>Siswa / Keterangan</th>
+                <th class="text-right">Nominal</th>
+              </tr>
+            </thead>
+            <tbody id="recent-tx-list"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
-    <div class="main-grid">
-      <section class="panel">
-        <h2>Catat Transaksi</h2>
-        <form id="transaction-form">
+    <!-- TAB 2: KAS MINGGUAN -->
+    <section id="tab-kas" class="tab-content">
+      <div class="panel">
+        <div class="kas-header">
+          <div>
+            <h2>Status Pembayaran Kas Siswa (4 Minggu)</h2>
+            <p class="subtitle">Klik tombol minggu untuk menandai sudah/belum bayar (otomatis tercatat ke kas).</p>
+          </div>
+          <div class="kas-controls">
+            <div class="control-item">
+              <label for="kas-month">Bulan</label>
+              <input type="month" id="kas-month">
+            </div>
+            <div class="control-item">
+              <label for="kas-nominal">Kas/Minggu (Rp)</label>
+              <input type="number" id="kas-nominal" value="5000" min="500" step="500">
+            </div>
+            <div class="control-item">
+              <label for="kas-filter">Status</label>
+              <select id="kas-filter">
+                <option value="all">Semua Siswa</option>
+                <option value="paid">Sudah Lunas (4/4)</option>
+                <option value="unpaid">Belum Lunas (&lt;4/4)</option>
+              </select>
+            </div>
+            <div class="control-item">
+              <label for="kas-search">Cari Siswa</label>
+              <input type="search" id="kas-search" placeholder="Nama atau NIS...">
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-wrapper">
+          <div class="progress-meta">
+            <span id="kas-progress-label">0 dari 0 siswa lunas (0%)</span>
+            <button type="button" id="copy-wa-btn" class="btn-outline">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <span>Salin Tagihan WA</span>
+            </button>
+          </div>
+          <div class="progress-track">
+            <div id="kas-progress-fill" class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>NIS</th>
+                <th>Nama Siswa</th>
+                <th class="text-center">Minggu 1</th>
+                <th class="text-center">Minggu 2</th>
+                <th class="text-center">Minggu 3</th>
+                <th class="text-center">Minggu 4</th>
+                <th class="text-center">Status 4 Minggu</th>
+              </tr>
+            </thead>
+            <tbody id="weekly-kas-list"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: RIWAYAT TRANSAKSI -->
+    <section id="tab-transactions" class="tab-content">
+      <div class="panel">
+        <div class="kas-header">
+          <div>
+            <h2>Riwayat Transaksi</h2>
+            <p class="subtitle">Daftar lengkap seluruh pemasukan dan pengeluaran kas kelas.</p>
+          </div>
+          <div class="kas-controls">
+            <div class="control-item">
+              <label for="tx-type-filter">Jenis</label>
+              <select id="tx-type-filter">
+                <option value="all">Semua</option>
+                <option value="income">Pemasukan</option>
+                <option value="expense">Pengeluaran</option>
+              </select>
+            </div>
+            <div class="control-item">
+              <label for="tx-search">Cari Transaksi</label>
+              <input type="search" id="tx-search" placeholder="Kategori, siswa, ket...">
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Jenis</th>
+                <th>Kategori</th>
+                <th>Siswa</th>
+                <th>Keterangan</th>
+                <th class="text-right">Nominal</th>
+                <th class="text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="transaction-list"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: DATA SISWA -->
+    <section id="tab-students" class="tab-content">
+      <div class="students-grid">
+        <div class="panel">
+          <h2>Tambah Siswa Baru</h2>
+          <p class="subtitle" style="margin-bottom: 16px;">Tambahkan anggota kelas untuk melacak pembayaran kas.</p>
+          <form id="student-form">
+            <div class="form-group">
+              <label for="student-name">Nama Lengkap</label>
+              <input type="text" id="student-name" placeholder="Contoh: Rina Wijaya" required>
+            </div>
+            <div class="form-group">
+              <label for="student-nis">NIS</label>
+              <input type="text" id="student-nis" placeholder="Contoh: 1005" required>
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">Tambah Siswa</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="kas-header">
+            <div>
+              <h2>Rekap Pembayaran Siswa</h2>
+              <p class="subtitle">Total keseluruhan setoran masing-masing siswa.</p>
+            </div>
+            <div class="control-item">
+              <input type="search" id="student-search" placeholder="Cari nama / NIS...">
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>NIS</th>
+                  <th>Nama Siswa</th>
+                  <th class="text-right">Total Setor</th>
+                </tr>
+              </thead>
+              <tbody id="student-list"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL CATAT TRANSAKSI -->
+  <div id="tx-modal" class="modal-overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tx-modal-title">
+      <div class="modal-header">
+        <h2 id="tx-modal-title">Catat Transaksi Baru</h2>
+        <button type="button" id="close-tx-modal-btn" class="btn-icon" aria-label="Tutup">✕</button>
+      </div>
+      <form id="transaction-form">
+        <div class="form-row">
           <div class="form-group">
-            <label for="type">Jenis</label>
+            <label for="type">Jenis Transaksi</label>
             <select id="type" required>
               <option value="income">Pemasukan</option>
               <option value="expense">Pengeluaran</option>
             </select>
           </div>
           <div class="form-group">
-            <label for="category">Kategori</label>
-            <input type="text" id="category" placeholder="Contoh: Kas Mingguan, Fotokopi" required>
-          </div>
-          <div class="form-group" id="student-select-group">
-            <label for="student_id">Siswa (Opsional)</label>
-            <select id="student_id">
-              <option value="">-- Umum / Bukan Siswa --</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="amount">Nominal (Rp)</label>
-            <input type="number" id="amount" min="1" required>
-          </div>
-          <div class="form-group">
             <label for="date">Tanggal</label>
             <input type="date" id="date" required>
           </div>
-          <div class="form-group">
-            <label for="description">Keterangan</label>
-            <input type="text" id="description" placeholder="Catatan tambahan">
-          </div>
-          <button type="submit" class="btn-primary">Simpan Transaksi</button>
-        </form>
-      </section>
-
-      <section class="panel">
-        <h2>Tambah Siswa</h2>
-        <form id="student-form" class="inline-form">
-          <input type="text" id="student-name" placeholder="Nama Lengkap" required>
-          <input type="text" id="student-nis" placeholder="NIS" required>
-          <button type="submit" class="btn-secondary">Tambah</button>
-        </form>
-
-        <h2>Rekap Pembayaran Siswa</h2>
-        <div class="table-wrapper">
-          <table>
-            <thead>
-              <tr>
-                <th>NIS</th>
-                <th>Nama</th>
-                <th>Total Setor</th>
-              </tr>
-            </thead>
-            <tbody id="student-list"></tbody>
-          </table>
         </div>
-      </section>
+        <div class="form-group">
+          <label for="category">Kategori</label>
+          <input type="text" id="category" placeholder="Contoh: Kas Mingguan, Fotokopi, Dekorasi" required>
+        </div>
+        <div class="form-group">
+          <label for="student_id">Siswa (Opsional)</label>
+          <select id="student_id">
+            <option value="">-- Umum / Bukan Siswa --</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="amount">Nominal (Rp)</label>
+          <input type="number" id="amount" min="1" placeholder="Contoh: 10000" required>
+        </div>
+        <div class="form-group">
+          <label for="description">Keterangan</label>
+          <input type="text" id="description" placeholder="Catatan tambahan (opsional)">
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="cancel-tx-modal-btn" class="btn-outline">Batal</button>
+          <button type="submit" class="btn-primary">Simpan Transaksi</button>
+        </div>
+      </form>
     </div>
-
-    <section class="panel">
-      <h2>Riwayat Transaksi</h2>
-      <div class="table-wrapper">
-        <table>
-          <thead>
-            <tr>
-              <th>Tanggal</th>
-              <th>Jenis</th>
-              <th>Kategori</th>
-              <th>Siswa</th>
-              <th>Keterangan</th>
-              <th>Nominal</th>
-              <th>Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="transaction-list"></tbody>
-        </table>
-      </div>
-    </section>
   </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <script src="/app.js"></script>
 </body>
 </html>

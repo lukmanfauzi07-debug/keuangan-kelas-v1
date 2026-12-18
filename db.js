@@ -10,7 +10,7 @@ const pool = new Pool({
 
 let initPromise = null;
 
-// Inisialisasi tabel sekali saat cold start serverless maupun saat server lokal dijalankan
+// Inisialisasi skema sekali saat cold start serverless maupun server lokal
 async function ensureDbReady() {
   if (!connectionString) {
     throw new Error('Environment variable DATABASE_URL belum dikonfigurasi.');
