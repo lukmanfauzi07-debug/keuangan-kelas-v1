@@ -58,7 +58,7 @@ header p {
   font-weight: 700;
 }
 
-.report-bar {
+.report-bar, .kas-header {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -66,7 +66,11 @@ header p {
   gap: 16px;
 }
 
-.report-bar h2 {
+.kas-header {
+  margin-bottom: 16px;
+}
+
+.report-bar h2, .kas-header h2 {
   margin-bottom: 4px;
 }
 
@@ -75,13 +79,28 @@ header p {
   color: #64748b;
 }
 
-.report-controls {
+.report-controls, .kas-controls {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
-  align-items: center;
+  align-items: flex-end;
 }
 
-.report-controls input[type="month"] {
+.control-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.control-item label {
+  font-size: 0.78rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+.report-controls input[type="month"],
+.kas-controls input,
+.kas-controls select {
   width: auto;
 }
 
@@ -161,6 +180,42 @@ button {
   font-size: 0.8rem;
 }
 
+.btn-week {
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  border-radius: 999px;
+  min-width: 72px;
+}
+
+.btn-week.paid {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.btn-week.unpaid {
+  background: #f1f5f9;
+  color: #64748b;
+  border: 1px solid #cbd5e1;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.status-pill.complete {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.status-pill.incomplete {
+  background: #fef3c7;
+  color: #b45309;
+}
+
 .table-wrapper {
   overflow-x: auto;
 }
@@ -175,6 +230,10 @@ th, td {
   text-align: left;
   padding: 10px;
   border-bottom: 1px solid #e2e8f0;
+}
+
+th.text-center, td.text-center {
+  text-align: center;
 }
 
 th {

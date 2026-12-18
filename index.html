@@ -39,6 +39,49 @@
       </div>
     </section>
 
+    <section class="panel">
+      <div class="kas-header">
+        <div>
+          <h2>Status Pembayaran Kas Siswa (4 Minggu)</h2>
+          <p class="subtitle">Klik status minggu untuk menandai sudah atau belum membayar kas.</p>
+        </div>
+        <div class="kas-controls">
+          <div class="control-item">
+            <label for="kas-month">Bulan</label>
+            <input type="month" id="kas-month">
+          </div>
+          <div class="control-item">
+            <label for="kas-nominal">Kas/Minggu (Rp)</label>
+            <input type="number" id="kas-nominal" value="5000" min="500" step="500">
+          </div>
+          <div class="control-item">
+            <label for="kas-filter">Filter</label>
+            <select id="kas-filter">
+              <option value="all">Semua Siswa</option>
+              <option value="paid">Sudah Lunas (4/4)</option>
+              <option value="unpaid">Belum Lunas (&lt;4/4)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>NIS</th>
+              <th>Nama Siswa</th>
+              <th class="text-center">Minggu 1</th>
+              <th class="text-center">Minggu 2</th>
+              <th class="text-center">Minggu 3</th>
+              <th class="text-center">Minggu 4</th>
+              <th class="text-center">Status 4 Minggu</th>
+            </tr>
+          </thead>
+          <tbody id="weekly-kas-list"></tbody>
+        </table>
+      </div>
+    </section>
+
     <div class="main-grid">
       <section class="panel">
         <h2>Catat Transaksi</h2>

@@ -2,6 +2,7 @@ const Database = require('better-sqlite3');
 const path = require('path');
 
 const db = new Database(path.join(__dirname, '..', 'kas_kelas.db'));
+db.pragma('foreign_keys = ON');
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS students (
@@ -20,6 +21,19 @@ db.exec(`
     date TEXT NOT NULL,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE SET NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS weekly_payments (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    student_id INTEGER NOT NULL,
+    month TEXT NOT NULL,
+    week INTEGER CHECK(week IN (1, 2, 3, 4)) NOT NULL,
+    amount INTEGER NOT NULL,
+    transaction_id INTEGER,
+    paid_at TEXT NOT NULL,
+    UNIQUE(student_id, month, week),
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
+    FOREIGN KEY (transaction_id) REFERENCES transactions(id) ON DELETE CASCADE
   );
 `);
 

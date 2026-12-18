@@ -24,12 +24,10 @@ function generateMonthlyReportPDF(res, { month, summary, transactions }) {
   const periodLabel = formatMonthLabel(month);
   const netBalance = summary.total_income - summary.total_expense;
 
-  // Header Dokumen
   doc.fontSize(18).font('Helvetica-Bold').text('LAPORAN KEUANGAN KELAS', { align: 'center' });
   doc.fontSize(11).font('Helvetica').text(`Periode: ${periodLabel}`, { align: 'center' });
   doc.moveDown(1.5);
 
-  // Ringkasan Bulanan
   doc.fontSize(11).font('Helvetica-Bold').text('Ringkasan Bulan Ini');
   doc.moveDown(0.3);
   doc.font('Helvetica').fontSize(10);
@@ -38,7 +36,6 @@ function generateMonthlyReportPDF(res, { month, summary, transactions }) {
   doc.font('Helvetica-Bold').text(`Selisih Kas       : ${formatRupiah(netBalance)}`);
   doc.moveDown(1.5);
 
-  // Pengaturan kolom tabel (total lebar 495pt sesuai margin A4)
   const colX = { date: 50, type: 120, category: 170, detail: 260, amount: 395 };
   const colW = { date: 65, type: 45, category: 85, detail: 130, amount: 100 };
 
